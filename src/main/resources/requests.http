@@ -1,29 +1,36 @@
-# @baseUrl = http://localhost:8080/api/todos
-@baseUrl = https://alexb.alwaysdata.net/api/todos
+# @host = http://localhost:8080
+@host = https://alexb.alwaysdata.net
 
-### Get all todos
-GET {{baseUrl}}
-
-### Get one todo
-GET {{baseUrl}}/2
-
-### Create a new todo
-POST {{baseUrl}}
+### 1. Register
+POST {{host}}/api/auth/register
 Content-Type: application/json
 
 {
-  "title": "New todo task",
+  "email": "alex@example.com",
+  "password": "password123"
+}
+
+### 2. Login (saves token automatically)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alex@example.com",
+  "password": "password123"
+}
+
+> {% client.global.set("auth_token", response.body.token); %}
+
+### 3. Create Todo (Authenticated)
+POST {{host}}/api/todos
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "title": "Get Server",
   "completed": false
 }
 
-### Update a todo
-PUT {{baseUrl}}/1
-Content-Type: application/json
-
-{
-  "title": "Updated todo task",
-  "completed": true
-}
-
-### Delete a todo
-DELETE {{baseUrl}}/1
+### 4. Get My Todos
+GET {{host}}/api/todos
+Authorization: Bearer {{auth_token}}
