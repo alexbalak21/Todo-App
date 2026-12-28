@@ -1,0 +1,1 @@
+java25 -Xms64m -Xmx112m -XX:MaxMetaspaceSize=96m -Xss256k -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -jar app.jar --server.port=$PORT --server.address=::

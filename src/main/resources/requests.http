@@ -1,5 +1,5 @@
-@baseUrl = http://localhost:8080/api/todos
-# @baseUrl = https://alwaysdata.net
+# @baseUrl = http://localhost:8080/api/todos
+@baseUrl = https://alexb.alwaysdata.net/api/todos
 
 ### Get all todos
 GET {{baseUrl}}
